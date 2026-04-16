@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoostHive — All Packages</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.page {
+  width: 210mm;
+  height: 210mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  page-break-after: always;
+  break-after: page;
+}
+
+@media print {
+  body { background: #000; margin: 0; padding: 0; }
+  .page { width: 210mm; height: 210mm; page-break-after: always; break-after: page; display: flex; align-items: center; justify-content: center; }
+  @page { size: 210mm 210mm; margin: 0; }
+}
+
+@media screen {
+  body { background: #0a0a0a; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; }
+  .page { margin: 20px 0; }
+}
+
+.card {
+  width: 188mm;
+  height: 188mm;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-family: 'Manrope', sans-serif;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px 0;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.brand { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 4px; }
+
+.pack-tag { font-size: 9px; font-weight: 700; letter-spacing: 2.5px; padding: 5px 12px; border-radius: 20px; }
+
+.card-body {
+  padding: 14px 24px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  overflow: hidden;
+}
+
+.pack-name { font-family: 'Bebas Neue', sans-serif; font-size: 50px; line-height: 0.95; letter-spacing: 1px; flex-shrink: 0; }
+.pack-sub { font-size: 11px; font-weight: 400; line-height: 1.5; margin-top: -4px; flex-shrink: 0; }
+
+.items { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+
+.item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 13px; border-radius: 10px; flex-shrink: 0; }
+.item-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.item-info { flex: 1; }
+.item-title { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.item-note { font-size: 10px; font-weight: 400; margin-top: 2px; opacity: 0.6; }
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.price-left .label { font-size: 9px; font-weight: 700; letter-spacing: 3px; opacity: 0.5; margin-bottom: 2px; }
+.price-left .amount { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; }
+
+.price-right { text-align: right; }
+.price-right .dm-key { font-size: 9px; font-weight: 700; letter-spacing: 2px; opacity: 0.45; margin-bottom: 3px; }
+.price-right .dm-word { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; }
+.price-right .ig-link { font-size: 11px; font-weight: 700; letter-spacing: 1px; opacity: 0.7; margin-top: 3px; }
+
+/* ─── EXPLAIN BOX ─── */
+.explain {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.75;
+  flex-shrink: 0;
+}
+.explain strong { font-weight: 800; font-size: 10px; }
+
+/* ─── FOOTER ─── */
+.card-footer {
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.footer-handle { font-size: 13px; font-weight: 700; letter-spacing: 2px; opacity: 0.7; }
+.footer-dot { width: 4px; height: 4px; border-radius: 50%; opacity: 0.3; }
+.footer-note { font-size: 10px; font-weight: 600; letter-spacing: 1px; opacity: 0.45; }
+
+.glow, .glow2 { position: absolute; border-radius: 50%; pointer-events: none; }
+
+/* ─── REEL STATS ─── */
+.reel-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex-shrink: 0; }
+.reel-stat { padding: 13px; border-radius: 10px; text-align: center; }
+.rs-num { font-family: 'Bebas Neue', sans-serif; font-size: 34px; line-height: 1; }
+.rs-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; margin-top: 3px; opacity: 0.5; }
+.reel-note { font-size: 10px; font-weight: 500; text-align: center; opacity: 0.35; line-height: 1.6; flex-shrink: 0; }
+
+/* ══ THEMES ══ */
+
+/* C1 — Amber */
+.c1 { background:#0d0d0d; border:1px solid #222; }
+.c1 .glow { width:300px;height:300px;background:radial-gradient(circle,rgba(245,158,11,.2) 0%,transparent 70%);top:-80px;right:-80px; }
+.c1 .brand { color:#F59E0B; }
+.c1 .pack-tag { background:rgba(245,158,11,.1);color:#F59E0B;border:1px solid rgba(245,158,11,.3); }
+.c1 .pack-name { color:#fff; }
+.c1 .pack-sub { color:#6B7280; }
+.c1 .item { background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15); }
+.c1 .item-title { color:#F5F5F5; }
+.c1 .item-note { color:#F59E0B; }
+.c1 .price-row { background:#F59E0B; }
+.c1 .price-left .label,.c1 .price-left .amount,.c1 .price-right .dm-key,.c1 .price-right .dm-word,.c1 .price-right .ig-link { color:#0d0d0d; }
+.c1 .explain { background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);color:#9CA3AF; }
+.c1 .explain strong { color:#F59E0B; }
+.c1 .card-footer { border-top:1px solid #1a1a1a; }
+.c1 .footer-handle { color:#F59E0B; }
+.c1 .footer-dot { background:#444; }
+.c1 .footer-note { color:#fff; }
+
+/* C2 — Blue */
+.c2 { background:#080d1a;border:1px solid #0f1f3d; }
+.c2 .glow { width:320px;height:320px;background:radial-gradient(circle,rgba(59,130,246,.15) 0%,transparent 70%);bottom:-80px;right:-80px; }
+.c2 .brand { color:#60A5FA; }
+.c2 .pack-tag { background:rgba(59,130,246,.1);color:#60A5FA;border:1px solid rgba(59,130,246,.25); }
+.c2 .pack-name { color:#fff; }
+.c2 .pack-sub { color:#475569; }
+.c2 .item { background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.12); }
+.c2 .item-title { color:#E2E8F0; }
+.c2 .item-note { color:#60A5FA; }
+.c2 .price-row { background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2); }
+.c2 .price-left .label { color:#94A3B8; }
+.c2 .price-left .amount { color:#60A5FA; }
+.c2 .price-right .dm-key { color:#94A3B8; }
+.c2 .price-right .dm-word,.c2 .price-right .ig-link { color:#fff; }
+.c2 .explain { background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.12);color:#9CA3AF; }
+.c2 .explain strong { color:#60A5FA; }
+.c2 .card-footer { border-top:1px solid #0f1f3d; }
+.c2 .footer-handle { color:#60A5FA; }
+.c2 .footer-dot { background:#1e3a5f; }
+.c2 .footer-note { color:#94A3B8; }
+
+/* C3 — Green */
+.c3 { background:#060f0a;border:1px solid #0a2016; }
+.c3 .glow { width:280px;height:280px;background:radial-gradient(circle,rgba(16,185,129,.15) 0%,transparent 70%);top:-60px;left:-60px; }
+.c3 .brand { color:#34D399; }
+.c3 .pack-tag { background:rgba(16,185,129,.1);color:#34D399;border:1px solid rgba(16,185,129,.25); }
+.c3 .pack-name { color:#fff; }
+.c3 .pack-sub { color:#374151; }
+.c3 .item { background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.12); }
+.c3 .item-title { color:#D1FAE5; }
+.c3 .item-note { color:#34D399; }
+.c3 .price-row { background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2); }
+.c3 .price-left .label { color:#6B7280; }
+.c3 .price-left .amount { color:#34D399; }
+.c3 .price-right .dm-key { color:#6B7280; }
+.c3 .price-right .dm-word,.c3 .price-right .ig-link { color:#fff; }
+.c3 .explain { background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.12);color:#9CA3AF; }
+.c3 .explain strong { color:#34D399; }
+.c3 .card-footer { border-top:1px solid #0a2016; }
+.c3 .footer-handle { color:#34D399; }
+.c3 .footer-dot { background:#0a2016; }
+.c3 .footer-note { color:#6B7280; }
+
+/* C4 — Rose */
+.c4 { background:#0d0608;border:1px solid #200a10; }
+.c4 .glow { width:300px;height:300px;background:radial-gradient(circle,rgba(244,63,94,.15) 0%,transparent 70%);top:-60px;right:-60px; }
+.c4 .brand { color:#FB7185; }
+.c4 .pack-tag { background:rgba(244,63,94,.1);color:#FB7185;border:1px solid rgba(244,63,94,.25); }
+.c4 .pack-name { color:#fff; }
+.c4 .pack-sub { color:#4B5563; }
+.c4 .item { background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.12); }
+.c4 .item-title { color:#FFE4E6; }
+.c4 .item-note { color:#FB7185; }
+.c4 .price-row { background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2); }
+.c4 .price-left .label { color:#6B7280; }
+.c4 .price-left .amount { color:#FB7185; }
+.c4 .price-right .dm-key { color:#6B7280; }
+.c4 .price-right .dm-word,.c4 .price-right .ig-link { color:#fff; }
+.c4 .explain { background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.12);color:#9CA3AF; }
+.c4 .explain strong { color:#FB7185; }
+.c4 .card-footer { border-top:1px solid #200a10; }
+.c4 .footer-handle { color:#FB7185; }
+.c4 .footer-dot { background:#200a10; }
+.c4 .footer-note { color:#6B7280; }
+
+/* C5 — Gold */
+.c5 { background:#0a0800;border:1px solid #2a1f00; }
+.c5 .glow { width:360px;height:360px;background:radial-gradient(circle,rgba(234,179,8,.12) 0%,transparent 70%);bottom:-80px;right:-80px; }
+.c5 .glow2 { width:180px;height:180px;background:radial-gradient(circle,rgba(234,179,8,.08) 0%,transparent 70%);top:0;left:0; }
+.c5 .brand { color:#EAB308; }
+.c5 .pack-tag { background:rgba(234,179,8,.1);color:#EAB308;border:1px solid rgba(234,179,8,.3); }
+.c5 .pack-name { color:#fff; }
+.c5 .pack-sub { color:#4B5563; }
+.c5 .item { background:rgba(234,179,8,.05);border:1px solid rgba(234,179,8,.15); }
+.c5 .item-title { color:#FEF9C3; }
+.c5 .item-note { color:#EAB308; }
+.c5 .price-row { background:linear-gradient(135deg,rgba(234,179,8,.15),rgba(234,179,8,.05));border:1px solid rgba(234,179,8,.25); }
+.c5 .price-left .label { color:#6B7280; }
+.c5 .price-left .amount { color:#EAB308; }
+.c5 .price-right .dm-key { color:#6B7280; }
+.c5 .price-right .dm-word,.c5 .price-right .ig-link { color:#fff; }
+.c5 .explain { background:rgba(234,179,8,.05);border:1px solid rgba(234,179,8,.15);color:#9CA3AF; }
+.c5 .explain strong { color:#EAB308; }
+.c5 .card-footer { border-top:1px solid #2a1f00; }
+.c5 .footer-handle { color:#EAB308; }
+.c5 .footer-dot { background:#2a1f00; }
+.c5 .footer-note { color:#6B7280; }
+
+/* CR1 — Purple */
+.cr1 { background:#0c0a14;border:1px solid #1a1030; }
+.cr1 .glow { width:260px;height:260px;background:radial-gradient(circle,rgba(139,92,246,.18) 0%,transparent 70%);top:-50px;right:-50px; }
+.cr1 .brand { color:#A78BFA; }
+.cr1 .pack-tag { background:rgba(139,92,246,.1);color:#A78BFA;border:1px solid rgba(139,92,246,.25); }
+.cr1 .pack-name { color:#fff; }
+.cr1 .pack-sub { color:#4B5563; }
+.cr1 .item { background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.15); }
+.cr1 .item-title { color:#EDE9FE; }
+.cr1 .item-note { color:#A78BFA; }
+.cr1 .reel-stat { background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.15); }
+.cr1 .rs-num { color:#A78BFA; }
+.cr1 .rs-label { color:#A78BFA; }
+.cr1 .price-row { background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2); }
+.cr1 .price-left .label { color:#6B7280; }
+.cr1 .price-left .amount { color:#A78BFA; }
+.cr1 .price-right .dm-key { color:#6B7280; }
+.cr1 .price-right .dm-word,.cr1 .price-right .ig-link { color:#fff; }
+.cr1 .explain { background:rgba(139,92,246,.05);border:1px solid rgba(139,92,246,.12);color:#9CA3AF; }
+.cr1 .explain strong { color:#A78BFA; }
+.cr1 .card-footer { border-top:1px solid #1a1030; }
+.cr1 .footer-handle { color:#A78BFA; }
+.cr1 .footer-dot { background:#2d1f5e; }
+.cr1 .footer-note { color:#6B7280; }
+
+/* CR2 — Cyan */
+.cr2 { background:#050d10;border:1px solid #082030; }
+.cr2 .glow { width:260px;height:260px;background:radial-gradient(circle,rgba(6,182,212,.18) 0%,transparent 70%);top:-50px;right:-50px; }
+.cr2 .brand { color:#22D3EE; }
+.cr2 .pack-tag { background:rgba(6,182,212,.1);color:#22D3EE;border:1px solid rgba(6,182,212,.25); }
+.cr2 .pack-name { color:#fff; }
+.cr2 .pack-sub { color:#4B5563; }
+.cr2 .item { background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15); }
+.cr2 .item-title { color:#CFFAFE; }
+.cr2 .item-note { color:#22D3EE; }
+.cr2 .reel-stat { background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15); }
+.cr2 .rs-num { color:#22D3EE; }
+.cr2 .rs-label { color:#22D3EE; }
+.cr2 .price-row { background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2); }
+.cr2 .price-left .label { color:#6B7280; }
+.cr2 .price-left .amount { color:#22D3EE; }
+.cr2 .price-right .dm-key { color:#6B7280; }
+.cr2 .price-right .dm-word,.cr2 .price-right .ig-link { color:#fff; }
+.cr2 .explain { background:rgba(6,182,212,.05);border:1px solid rgba(6,182,212,.12);color:#9CA3AF; }
+.cr2 .explain strong { color:#22D3EE; }
+.cr2 .card-footer { border-top:1px solid #082030; }
+.cr2 .footer-handle { color:#22D3EE; }
+.cr2 .footer-dot { background:#083344; }
+.cr2 .footer-note { color:#6B7280; }
+
+/* CR3 — Orange */
+.cr3 { background:#0d0800;border:1px solid #2a1400; }
+.cr3 .glow { width:280px;height:280px;background:radial-gradient(circle,rgba(249,115,22,.18) 0%,transparent 70%);top:-60px;right:-60px; }
+.cr3 .brand { color:#FB923C; }
+.cr3 .pack-tag { background:rgba(249,115,22,.1);color:#FB923C;border:1px solid rgba(249,115,22,.3); }
+.cr3 .pack-name { color:#fff; }
+.cr3 .pack-sub { color:#4B5563; }
+.cr3 .item { background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.15); }
+.cr3 .item-title { color:#FFEDD5; }
+.cr3 .item-note { color:#FB923C; }
+.cr3 .reel-stat { background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.15); }
+.cr3 .rs-num { color:#FB923C; }
+.cr3 .rs-label { color:#FB923C; }
+.cr3 .price-row { background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25); }
+.cr3 .price-left .label { color:#6B7280; }
+.cr3 .price-left .amount { color:#FB923C; }
+.cr3 .price-right .dm-key { color:#6B7280; }
+.cr3 .price-right .dm-word,.cr3 .price-right .ig-link { color:#fff; }
+.cr3 .explain { background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.12);color:#9CA3AF; }
+.cr3 .explain strong { color:#FB923C; }
+.cr3 .card-footer { border-top:1px solid #2a1400; }
+.cr3 .footer-handle { color:#FB923C; }
+.cr3 .footer-dot { background:#431407; }
+.cr3 .footer-note { color:#6B7280; }
+
+/* ══ CHART PAGE ══ */
+.chart-page {
+  width:210mm; min-height:210mm; background:#0a0a0a;
+  display:flex; align-items:center; justify-content:center;
+  page-break-after:always; break-after:page;
+}
+@media screen { .chart-page { margin:20px 0; } }
+
+.chart-card {
+  width:188mm; min-height:188mm; background:#0d0d0d;
+  border:1px solid #1f1f1f; border-radius:16px;
+  padding:28px 28px 24px; font-family:'Manrope',sans-serif;
+  display:flex; flex-direction:column; gap:22px;
+}
+.chart-topbar { display:flex; justify-content:space-between; align-items:center; }
+.chart-brand { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:4px; color:#fff; }
+.chart-tag { font-size:9px; font-weight:700; letter-spacing:2px; padding:5px 12px; border-radius:20px; background:rgba(255,255,255,.05); color:#6B7280; border:1px solid #222; }
+.chart-title { font-family:'Bebas Neue',sans-serif; font-size:42px; color:#fff; line-height:1; }
+.chart-sub { font-size:11px; color:#4B5563; margin-top:4px; line-height:1.5; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; }
+.chart-section { display:flex; flex-direction:column; gap:8px; }
+.chart-section-title { font-size:9px; font-weight:700; letter-spacing:3px; padding-bottom:8px; border-bottom:1px solid #1f1f1f; }
+.views-title { color:#22D3EE; border-color:rgba(34,211,238,.2); }
+.likes-title { color:#FB7185; border-color:rgba(251,113,133,.2); }
+.chart-row { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-radius:8px; }
+.views-row { background:rgba(34,211,238,.04);border:1px solid rgba(34,211,238,.1); }
+.likes-row { background:rgba(251,113,133,.04);border:1px solid rgba(251,113,133,.1); }
+.cr-qty { font-size:12px; font-weight:700; }
+.cr-qty-sub { font-size:9px; font-weight:400; opacity:.45; margin-top:1px; }
+.cr-price { font-family:'Bebas Neue',sans-serif; font-size:26px; }
+.views-row .cr-price { color:#22D3EE; }
+.likes-row .cr-price { color:#FB7185; }
+.chart-footer { display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid #1a1a1a; }
+.cf-handle { font-size:10px; font-weight:600; letter-spacing:2px; color:#333; }
+.cf-note { font-size:9px; font-weight:500; letter-spacing:1px; color:#333; }
+
+</style>
+</head>
+<body>
+
+<!-- ══ PAGE 1: TEST DRIVE ══ -->
+<div class="page">
+  <div class="card c1">
+    <div class="glow"></div>
+    <div class="topbar">
+      <div class="brand">BOOSTHIVE</div>
+      <div class="pack-tag">TEST DRIVE</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="pack-name">TRY FOR<br>JUST ₹9</div>
+        <div class="pack-sub">Pehle dekho result — phir decide karo. No risk.</div>
+      </div>
+      <div class="items">
+        <div class="item">
+          <div class="item-icon">👁️</div>
+          <div class="item-info">
+            <div class="item-title">1,000 Views (1K)</div>
+            <div class="item-note">On any reel of your choice • Instant delivery</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-icon">❤️</div>
+          <div class="item-info">
+            <div class="item-title">100 Likes</div>
+            <div class="item-note">On any post of your choice • Fast delivery</div>
+          </div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-left">
+          <div class="label">TOTAL PRICE</div>
+          <div class="amount">₹9</div>
+        </div>
+        <div class="price-right">
+          <div class="dm-key">DM ON INSTAGRAM</div>
+          <div class="dm-word">"TEST"</div>
+          <div class="ig-link">@boost_hive.in</div>
+        </div>
+      </div>
+      <div class="explain">
+        ✅ <strong>Yeh pack unke liye hai</strong> jo pehli baar BoostHive try karna chahte hain.<br>
+        Sirf ₹9 mein real results dekho — koi risk nahi, koi bada investment nahi.<br>
+        <strong>Payment ke baad</strong> apna reel/post link bhejo → delivery ho jayegi. 🚀
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-handle">@BOOST_HIVE.IN</div>
+      <div class="footer-dot"></div>
+      <div class="footer-note">PAY VIA UPI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 2: STARTER BOOST ══ -->
+<div class="page">
+  <div class="card c2">
+    <div class="glow"></div>
+    <div class="topbar">
+      <div class="brand">BOOSTHIVE</div>
+      <div class="pack-tag">STARTER BOOST</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="pack-name">PAGE KO<br>PUSH DO</div>
+        <div class="pack-sub">Followers, likes aur views — sab ek baar mein 🚀</div>
+      </div>
+      <div class="items">
+        <div class="item">
+          <div class="item-icon">👥</div>
+          <div class="item-info">
+            <div class="item-title">1,000 Followers (1K)</div>
+            <div class="item-note">30-Day Refill • Fast delivery</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-icon">❤️</div>
+          <div class="item-info">
+            <div class="item-title">500 Likes</div>
+            <div class="item-note">On any post or divided across posts • 365-Day Refill</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-icon">👁️</div>
+          <div class="item-info">
+            <div class="item-title">10,000 Views (10K)</div>
+            <div class="item-note">On any reel of your choice • Instant start</div>
+          </div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-left">
+          <div class="label">TOTAL PRICE</div>
+          <div class="amount">₹149</div>
+        </div>
+        <div class="price-right">
+          <div class="dm-key">DM ON INSTAGRAM</div>
+          <div class="dm-word">"STARTER"</div>
+          <div class="ig-link">@boost_hive.in</div>
+        </div>
+      </div>
+      <div class="explain">
+        🎯 <strong>Naye pages ke liye perfect starting pack.</strong> Followers se page credible lagta hai,<br>
+        likes se posts explore mein push hoti hain, aur 10K views reel ko algorithm mein<br>
+        aage le jaata hai. <strong>Teen cheezein ek hi price mein</strong> — sab kuch ek saath badega. 📈
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-handle">@BOOST_HIVE.IN</div>
+      <div class="footer-dot"></div>
+      <div class="footer-note">PAY VIA UPI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 3: GROWTH PACK ══ -->
+<div class="page">
+  <div class="card c3">
+    <div class="glow"></div>
+    <div class="topbar">
+      <div class="brand">BOOSTHIVE</div>
+      <div class="pack-tag">GROWTH PACK</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="pack-name">LIKES AUR<br>VIEWS BLAST</div>
+        <div class="pack-sub">Engagement badhaao — without followers bhi kaam karta hai 📈</div>
+      </div>
+      <div class="items">
+        <div class="item">
+          <div class="item-icon">❤️</div>
+          <div class="item-info">
+            <div class="item-title">2,500 Likes</div>
+            <div class="item-note">On any post or divided across posts • 365-Day Refill</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-icon">👁️</div>
+          <div class="item-info">
+            <div class="item-title">1,00,000 Views (100K)</div>
+            <div class="item-note">On any reel of your choice • Super fast delivery</div>
+          </div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-left">
+          <div class="label">TOTAL PRICE</div>
+          <div class="amount">₹249</div>
+        </div>
+        <div class="price-right">
+          <div class="dm-key">DM ON INSTAGRAM</div>
+          <div class="dm-word">"GROWTH"</div>
+          <div class="ig-link">@boost_hive.in</div>
+        </div>
+      </div>
+      <div class="explain">
+        🔥 <strong>Jab sirf engagement chahiye — followers nahi.</strong> 2,500 likes posts ko<br>
+        explore page pe push karte hain. 100K views ek reel ko <strong>viral trajectory</strong><br>
+        pe daalta hai. Jo already post karte hain unke liye yeh <strong>sabse value-for-money</strong> pack hai. 💰
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-handle">@BOOST_HIVE.IN</div>
+      <div class="footer-dot"></div>
+      <div class="footer-note">PAY VIA UPI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 4: PRO PACK ══ -->
+<div class="page">
+  <div class="card c4">
+    <div class="glow"></div>
+    <div class="topbar">
+      <div class="brand">BOOSTHIVE</div>
+      <div class="pack-tag">PRO PACK</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="pack-name">SERIOUS<br>GROWTH MODE</div>
+        <div class="pack-sub">Creators aur businesses ke liye jo results chahte hain 💼</div>
+      </div>
+      <div class="items">
+        <div class="item">
+          <div class="item-icon">👥</div>
+          <div class="item-info">
+            <div class="item-title">2,500 Followers (2.5K)</div>
+            <div class="item-note">365-Day Refill • Ultra fast speed</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-icon">❤️</div>
+          <div class="item-info">
+            <div class="item-title">3,000 Likes (3K)</div>
+            <div class="item-note">On any post or divided across posts • 365-Day Refill</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-icon">👁️</div>
+          <div class="item-info">
+            <div class="item-title">2,00,000 Views (200K)</div>
+            <div class="item-note">On any reel or divided across reels • Instant start</div>
+          </div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-left">
+          <div class="label">TOTAL PRICE</div>
+          <div class="amount">₹649</div>
+        </div>
+        <div class="price-right">
+          <div class="dm-key">DM ON INSTAGRAM</div>
+          <div class="dm-word">"PRO"</div>
+          <div class="ig-link">@boost_hive.in</div>
+        </div>
+      </div>
+      <div class="explain">
+        💼 <strong>Jo seriously grow karna chahte hain unke liye.</strong> 2.5K followers = solid<br>
+        credibility. 3K likes multiple posts pe spread kar sakte ho. 200K views<br>
+        <strong>do reels pe bhi split ho sakti hain.</strong> Business, brand ya creator — sab ke liye. ✨
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-handle">@BOOST_HIVE.IN</div>
+      <div class="footer-dot"></div>
+      <div class="footer-note">PAY VIA UPI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 5: ELITE PACK ══ -->
+<div class="page">
+  <div class="card c5">
+    <div class="glow"></div>
+    <div class="glow2"></div>
+    <div class="topbar">
+      <div class="brand">BOOSTHIVE</div>
+      <div class="pack-tag">ELITE PACK 👑</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="pack-name">MAXIMUM<br>IMPACT</div>
+        <div class="pack-sub">Sabse bada package — sabse bada result ✨</div>
+      </div>
+      <div class="items">
+        <div class="item">
+          <div class="item-icon">👥</div>
+          <div class="item-info">
+            <div class="item-title">10,000 Followers (10K)</div>
+            <div class="item-note">365-Day Refill • Premium quality</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-icon">❤️</div>
+          <div class="item-info">
+            <div class="item-title">5,000 Likes (5K)</div>
+            <div class="item-note">On any post or divided across posts • 365-Day Refill</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-icon">👁️</div>
+          <div class="item-info">
+            <div class="item-title">5,00,000 Views (500K)</div>
+            <div class="item-note">On one reel or divided across reels • Instant</div>
+          </div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-left">
+          <div class="label">TOTAL PRICE</div>
+          <div class="amount">₹1,399</div>
+        </div>
+        <div class="price-right">
+          <div class="dm-key">DM ON INSTAGRAM</div>
+          <div class="dm-word">"ELITE"</div>
+          <div class="ig-link">@boost_hive.in</div>
+        </div>
+      </div>
+      <div class="explain">
+        👑 <strong>Yeh hai BoostHive ka sabse powerful pack.</strong> 10K followers se page ek<br>
+        trusted brand ban jaata hai. 5K likes aur 500K views = <strong>algorithm ka full support.</strong><br>
+        Ek hi order mein complete transformation. <strong>Sirf serious creators ke liye.</strong> 🏆
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-handle">@BOOST_HIVE.IN</div>
+      <div class="footer-dot"></div>
+      <div class="footer-note">PAY VIA UPI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 6: REEL BASIC ══ -->
+<div class="page">
+  <div class="card cr1">
+    <div class="glow"></div>
+    <div class="topbar">
+      <div class="brand">BOOSTHIVE</div>
+      <div class="pack-tag">PER REEL • BASIC</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="pack-name">REEL<br>BOOST</div>
+        <div class="pack-sub">1 se 5 reels bhejo — har reel pe boost milega 🎬</div>
+      </div>
+      <div class="reel-stats">
+        <div class="reel-stat">
+          <div class="rs-num">1K</div>
+          <div class="rs-label">VIEWS / REEL</div>
+        </div>
+        <div class="reel-stat">
+          <div class="rs-num">100</div>
+          <div class="rs-label">LIKES / REEL</div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-left">
+          <div class="label">PRICE PER REEL</div>
+          <div class="amount">₹15</div>
+        </div>
+        <div class="price-right">
+          <div class="dm-key">DM ON INSTAGRAM</div>
+          <div class="dm-word">"REEL B"</div>
+          <div class="ig-link">@boost_hive.in</div>
+        </div>
+      </div>
+      <div class="explain">
+        🎬 <strong>Roz nahi, kabhi kabhi boost karna chahte ho?</strong> Yeh pack usi ke liye hai.<br>
+        Jis reel pe chahiye — sirf us pe order karo. <strong>5 reels tak ek saath</strong> bhej sakte ho.<br>
+        Entry-level price pe real engagement — <strong>perfect for occasional posters.</strong> 💜
+      </div>
+      <div class="reel-note">Send reel link after payment • Delivery within 1 hour</div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-handle">@BOOST_HIVE.IN</div>
+      <div class="footer-dot"></div>
+      <div class="footer-note">UPI PAYMENT</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 7: REEL POWER ══ -->
+<div class="page">
+  <div class="card cr2">
+    <div class="glow"></div>
+    <div class="topbar">
+      <div class="brand">BOOSTHIVE</div>
+      <div class="pack-tag">PER REEL • POWER</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="pack-name">REEL<br>POWER</div>
+        <div class="pack-sub">Daily poster ke liye best option 🔥</div>
+      </div>
+      <div class="reel-stats">
+        <div class="reel-stat">
+          <div class="rs-num">10K</div>
+          <div class="rs-label">VIEWS / REEL</div>
+        </div>
+        <div class="reel-stat">
+          <div class="rs-num">500</div>
+          <div class="rs-label">LIKES / REEL</div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-left">
+          <div class="label">PRICE PER REEL</div>
+          <div class="amount">₹59</div>
+        </div>
+        <div class="price-right">
+          <div class="dm-key">DM ON INSTAGRAM</div>
+          <div class="dm-word">"REEL P"</div>
+          <div class="ig-link">@boost_hive.in</div>
+        </div>
+      </div>
+      <div class="explain">
+        ⚡ <strong>Jo regularly reels post karte hain unke liye best option.</strong> 10K views har reel<br>
+        ko Instagram ke <strong>explore aur suggested section</strong> mein push karta hai. 500 likes<br>
+        saath mein engagement ratio strong rakhte hain. <strong>Consistent creators ka weapon.</strong> 🔵
+      </div>
+      <div class="reel-note">Send reel link after payment • Delivery within 1 hour</div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-handle">@BOOST_HIVE.IN</div>
+      <div class="footer-dot"></div>
+      <div class="footer-note">UPI PAYMENT</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 8: REEL VIRAL ══ -->
+<div class="page">
+  <div class="card cr3">
+    <div class="glow"></div>
+    <div class="topbar">
+      <div class="brand">BOOSTHIVE</div>
+      <div class="pack-tag">PER REEL • VIRAL</div>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="pack-name">REEL<br>VIRAL</div>
+        <div class="pack-sub">Serious creators ke liye — max views, max likes ⚡</div>
+      </div>
+      <div class="reel-stats">
+        <div class="reel-stat">
+          <div class="rs-num">15K</div>
+          <div class="rs-label">VIEWS / REEL</div>
+        </div>
+        <div class="reel-stat">
+          <div class="rs-num">1K</div>
+          <div class="rs-label">LIKES / REEL</div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-left">
+          <div class="label">PRICE PER REEL</div>
+          <div class="amount">₹99</div>
+        </div>
+        <div class="price-right">
+          <div class="dm-key">DM ON INSTAGRAM</div>
+          <div class="dm-word">"REEL V"</div>
+          <div class="ig-link">@boost_hive.in</div>
+        </div>
+      </div>
+      <div class="explain">
+        🚀 <strong>Ek reel ko viral push dena hai?</strong> 15K views aur 1K likes ek saath aane se<br>
+        Instagram algorithm reel ko <strong>wide audience tak spread karna shuru karta hai.</strong><br>
+        5 reels tak ek order mein — <strong>yeh hai per-reel ka sabse powerful option.</strong> 🔥
+      </div>
+      <div class="reel-note">Send reel link after payment • Delivery within 1 hour</div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-handle">@BOOST_HIVE.IN</div>
+      <div class="footer-dot"></div>
+      <div class="footer-note">UPI PAYMENT</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 9: CUSTOM CHART ══ -->
+<div class="chart-page">
+  <div class="chart-card">
+    <div class="chart-topbar">
+      <div class="chart-brand">BOOSTHIVE</div>
+      <div class="chart-tag">CUSTOM ORDER</div>
+    </div>
+    <div>
+      <div class="chart-title">APNI MARZI<br>KA ORDER</div>
+      <div class="chart-sub">Koi bhi quantity choose karo — views aur likes alag alag order kar sakte ho.<br>DM karo "CUSTOM" likhke → @boost_hive.in</div>
+    </div>
+    <div class="two-col">
+      <div class="chart-section">
+        <div class="chart-section-title views-title">👁️ VIEWS PRICING</div>
+        <div class="chart-row views-row">
+          <div><div class="cr-qty" style="color:#CFFAFE">5,000 (5K)</div><div class="cr-qty-sub" style="color:#22D3EE">On any reel</div></div>
+          <div class="cr-price" style="color:#22D3EE">₹20</div>
+        </div>
+        <div class="chart-row views-row">
+          <div><div class="cr-qty" style="color:#CFFAFE">10,000 (10K)</div><div class="cr-qty-sub" style="color:#22D3EE">On any reel</div></div>
+          <div class="cr-price" style="color:#22D3EE">₹38</div>
+        </div>
+        <div class="chart-row views-row">
+          <div><div class="cr-qty" style="color:#CFFAFE">25,000 (25K)</div><div class="cr-qty-sub" style="color:#22D3EE">On any reel</div></div>
+          <div class="cr-price" style="color:#22D3EE">₹85</div>
+        </div>
+        <div class="chart-row views-row">
+          <div><div class="cr-qty" style="color:#CFFAFE">50,000 (50K)</div><div class="cr-qty-sub" style="color:#22D3EE">On any reel</div></div>
+          <div class="cr-price" style="color:#22D3EE">₹155</div>
+        </div>
+        <div class="chart-row views-row">
+          <div><div class="cr-qty" style="color:#CFFAFE">1,00,000 (100K)</div><div class="cr-qty-sub" style="color:#22D3EE">On any reel</div></div>
+          <div class="cr-price" style="color:#22D3EE">₹280</div>
+        </div>
+      </div>
+      <div class="chart-section">
+        <div class="chart-section-title likes-title">❤️ LIKES PRICING</div>
+        <div class="chart-row likes-row">
+          <div><div class="cr-qty" style="color:#FFE4E6">1,000 (1K)</div><div class="cr-qty-sub" style="color:#FB7185">Any post</div></div>
+          <div class="cr-price" style="color:#FB7185">₹38</div>
+        </div>
+        <div class="chart-row likes-row">
+          <div><div class="cr-qty" style="color:#FFE4E6">2,500 (2.5K)</div><div class="cr-qty-sub" style="color:#FB7185">Any post</div></div>
+          <div class="cr-price" style="color:#FB7185">₹80</div>
+        </div>
+        <div class="chart-row likes-row">
+          <div><div class="cr-qty" style="color:#FFE4E6">5,000 (5K)</div><div class="cr-qty-sub" style="color:#FB7185">Any post</div></div>
+          <div class="cr-price" style="color:#FB7185">₹155</div>
+        </div>
+        <div class="chart-row likes-row">
+          <div><div class="cr-qty" style="color:#FFE4E6">10,000 (10K)</div><div class="cr-qty-sub" style="color:#FB7185">Any post</div></div>
+          <div class="cr-price" style="color:#FB7185">₹295</div>
+        </div>
+        <div class="chart-row likes-row">
+          <div><div class="cr-qty" style="color:#FFE4E6">15,000 (15K)</div><div class="cr-qty-sub" style="color:#FB7185">Any post</div></div>
+          <div class="cr-price" style="color:#FB7185">₹440</div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-footer">
+      <div class="cf-handle">@BOOST_HIVE.IN</div>
+      <div class="cf-note">DM "CUSTOM" TO ORDER • UPI PAYMENT</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
